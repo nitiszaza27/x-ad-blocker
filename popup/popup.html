@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>X Ad Blocker</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <img src="../icons/icon48.png" alt="X Ad Blocker" class="logo" />
+        <div>
+          <h1 class="title">Ad Blocker for X</h1>
+          <span id="statusBadge" class="status-badge active">กำลังป้องกันโฆษณา</span>
+        </div>
+      </div>
+      <label class="switch master-switch" title="เปิด/ปิดระบบบล็อกโฆษณา">
+        <input type="checkbox" id="enabled" checked />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">หน้านี้ (Tab)</div>
+        <div id="tabBlocked" class="stat-value">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">บล็อกสะสมทั้งหมด</div>
+        <div id="totalBlocked" class="stat-value accent">0</div>
+      </div>
+    </section>
+
+    <section class="controls" id="controlsSection">
+      <div class="section-title">ตัวเลือกการบล็อก (Filters)</div>
+
+      <div class="control-row">
+        <div class="control-info">
+          <div class="control-name">โฆษณาในฟีดและคอมเมนต์</div>
+          <div class="control-desc">บล็อก Promoted Tweets จาก API &amp; DOM</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="blockFeedAds" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="control-row">
+        <div class="control-info">
+          <div class="control-name">เทรนด์โปรโมต &amp; แถบด้านข้าง</div>
+          <div class="control-desc">ซ่อน Promoted Trends ใน Explore &amp; Sidebar</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="blockTrendsAds" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="control-row">
+        <div class="control-info">
+          <div class="control-name">บัญชีโปรโมต (Who to follow)</div>
+          <div class="control-desc">ซ่อนบัญชีที่เสียเงินโปรโมตในคำแนะนำ</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="blockWhoToFollowAds" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="control-row">
+        <div class="control-info">
+          <div class="control-name">แบนเนอร์ชวนสมัคร Premium</div>
+          <div class="control-desc">ซ่อนกล่องโฆษณา Subscribe to Premium</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="blockPremiumUpsells" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="control-row">
+        <div class="control-info">
+          <div class="control-name">บล็อกตัวติดตามโฆษณา (Network)</div>
+          <div class="control-desc">บล็อก ads-api &amp; promoted_content logs</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="blockNetworkAds" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <button id="reloadBtn" class="btn btn-primary" type="button">รีโหลดหน้า X</button>
+      <button id="resetStatsBtn" class="btn btn-ghost" type="button">รีเซ็ตสถิติ</button>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

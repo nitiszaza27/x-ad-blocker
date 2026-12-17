@@ -1,0 +1,14 @@
+/* Hide blocked ad containers without removing React-managed DOM nodes */
+.xab-hidden-ad,
+[data-xab-ad] {
+  display: none !important;
+}
+
+/* Optional instant CSS suppression for Premium upsell banners */
+html.xab-enabled.xab-hide-premium [data-testid="sidebarColumn"] aside[aria-label*="Subscribe" i],
+html.xab-enabled.xab-hide-premium [data-testid="sidebarColumn"] aside[aria-label*="Premium" i],
+html.xab-enabled.xab-hide-premium [data-testid="sidebarColumn"] aside[aria-label*="สมัครสมาชิก" i],
+html.xab-enabled.xab-hide-premium [data-testid="sidebarColumn"] aside[aria-label*="Verified" i],
+html.xab-enabled.xab-hide-premium [data-testid="super-upsell-UpsellCardRenderProperties"] {
+  display: none !important;
+}
